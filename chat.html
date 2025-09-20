@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Oneai - Compare Agents</title>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter:wght@400;500;600;700" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        @tailwind base;
+        @tailwind components;
+        @tailwind utilities;
+        :root {
+            --background-light: #f7f8fa;
+            --background-dark: #0d1117;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-light: #1f2937;
+            --text-dark: #f9fafb;
+            --border-light: #e5e7eb;
+            --border-dark: #30363d;
+        }
+        .dark {
+            --background-light: #0d1117;
+            --background-dark: #f7f8fa;
+            --text-light: #f9fafb;
+            --text-dark: #1f2937;
+            --border-light: #30363d;
+            --border-dark: #e5e7eb;
+        }
+        .comparison-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 4rem);
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: 'var(--primary)',
+                        'primary-hover': 'var(--primary-hover)',
+                        'background-light': 'var(--background-light)',
+                        'background-dark': 'var(--background-dark)',
+                        'text-light': 'var(--text-light)',
+                        'text-dark': 'var(--text-dark)',
+                        'border-light': 'var(--border-light)',
+                        'border-dark': 'var(--border-dark)',
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light text-text-light font-sans antialiased">
+<div class="flex h-screen w-full flex-col">
+<header class="sticky top-0 z-30 w-full border-b border-border-light bg-background-light/80 backdrop-blur-sm">
+<div class="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+<div class="flex items-center gap-6">
+<a class="flex items-center gap-2" href="#">
+<svg class="h-8 w-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-xl font-bold text-text-light">OneaiS</span>
+</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-text-light/70">more_vert</span>
+</button>
+<button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-text-light/70">dark_mode</span>
+</button>
+<button class="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+<span class="material-symbols-outlined text-base">add</span>
+                        New Chat
+                    </button>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-hidden">
+<div class="comparison-container container mx-auto px-4 py-6 sm:px-6 lg:px-8">
+<div class="flex-1 overflow-y-auto pb-44">
+<div class="mb-6">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700">
+<span class="font-semibold text-text-light">U</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-text-light">You</p>
+<p class="mt-1 text-text-light/90">
+                                    Can you explain the concept of "prompt engineering" in simple terms?
+                                </p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-0.5 bg-border-light">
+<div class="bg-background-light p-4 flex flex-col">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/50">
+<span class="material-symbols-outlined text-lg text-blue-500">chat</span>
+</div>
+<h2 class="text-lg font-semibold text-text-light">ChatGPT</h2>
+</div>
+<div class="prose prose-stone dark:prose-invert max-w-none text-text-light/90 text-sm flex-1">
+<p>Think of an AI as a super-smart but very literal genie. "Prompt engineering" is the magic spell you use to ask for your wish. A bad spell (e.g., "tell me about food") gives you a vague, unhelpful answer. A good spell (e.g., "give me a recipe for a vegan lasagna that takes less than an hour to cook") gets you exactly what you want.</p>
+<p>It's all about being clear, specific, and giving the AI context so it understands your goal.</p>
+</div>
+<div class="mt-4 flex items-center gap-2 text-text-light/60">
+<button class="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><span class="material-symbols-outlined text-sm">thumb_up</span></button>
+<button class="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><span class="material-symbols-outlined text-sm">thumb_down</span></button>
+<button class="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><span class="material-symbols-outlined text-sm">share</span></button>
+</div>
+</div>
+<div class="bg-background-light p-4 flex flex-col">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-100 dark:bg-green-900/50">
+<span class="material-symbols-outlined text-lg text-green-500">auto_awesome</span>
+</div>
+<h2 class="text-lg font-semibold text-text-light">Gemini</h2>
+</div>
+<div class="prose prose-stone dark:prose-invert max-w-none text-text-light/90 text-sm flex-1">
+<p>Of course! Imagine you have a very smart but very literal assistant (the AI). "Prompt engineering" is the art of figuring out the best way to ask that assistant for what you want.</p>
+<p>Instead of just saying "write about dogs," which is vague, you'd be more specific:</p>
+<ul>
+<li><strong>"Write a short, friendly blog post about why golden retrievers make great family pets."</strong> This gives the AI a clear topic, tone, and format.</li>
+<li><strong>"Create a list of five pros and cons for adopting a rescue dog."</strong> This tells the AI exactly what kind of structure you need.</li>
+</ul>
+<p>So, prompt engineering is about crafting clear, specific instructions to guide the AI to give you the best possible result. It's like learning how to communicate effectively with your super-smart assistant!</p>
+</div>
+<div class="mt-4 flex items-center gap-2 text-text-light/60">
+<button class="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><span class="material-symbols-outlined text-sm">thumb_up</span></button>
+<button class="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><span class="material-symbols-outlined text-sm">thumb_down</span></button>
+<button class="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><span class="material-symbols-outlined text-sm">share</span></button>
+</div>
+</div>
+<div class="bg-background-light p-4 flex flex-col">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 flex items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/50">
+<span class="material-symbols-outlined text-lg text-purple-500">videocam</span>
+</div>
+<h2 class="text-lg font-semibold text-text-light">Veo</h2>
+</div>
+<div class="prose prose-stone dark:prose-invert max-w-none text-text-light/90 text-sm flex-1">
+<p>Prompt engineering is how you talk to an AI to get it to do what you want. It's not about writing code. It's about writing clear, detailed instructions in plain English.</p>
+<p><strong>Simple example:</strong></p>
+<p><strong>Bad Prompt:</strong> "Make a video about a car."</p>
+<p><strong>Good Prompt:</strong> "Create a 15-second cinematic video of a red sports car driving on a winding mountain road at sunset. The style should be dramatic and fast-paced."</p>
+<p>The better the prompt, the better the AI's output.</p>
+</div>
+<div class="mt-4 flex items-center gap-2 text-text-light/60">
+<button class="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><span class="material-symbols-outlined text-sm">thumb_up</span></button>
+<button class="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><span class="material-symbols-outlined text-sm">thumb_down</span></button>
+<button class="p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"><span class="material-symbols-outlined text-sm">share</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 bg-background-light/95 dark:bg-background-light/95 backdrop-blur-sm border-t border-border-light">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="mx-auto max-w-4xl py-4">
+<div class="relative">
+<textarea class="w-full resize-none rounded-xl border border-border-light bg-background-dark/10 dark:bg-background-light/5 py-3 pl-4 pr-16 text-base shadow-sm focus:border-primary focus:ring-2 focus:ring-primary/50 transition" placeholder="Enter a prompt here..." rows="1"></textarea>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-primary text-white hover:bg-primary-hover transition-colors disabled:bg-gray-300 dark:disabled:bg-gray-600">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<p class="text-xs text-center text-text-light/50 mt-2">AgentVerse can make mistakes. Consider checking important information.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>
